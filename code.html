@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinBot Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eceef0",
+                        "on-primary-fixed-variant": "#004f4f",
+                        "surface": "#f8f9fb",
+                        "inverse-on-surface": "#eff1f3",
+                        "primary-container": "#008080",
+                        "primary-fixed": "#93f2f2",
+                        "outline-variant": "#bdc9c8",
+                        "tertiary": "#00665f",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "primary-fixed-dim": "#76d6d5",
+                        "on-secondary-container": "#63627a",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#1a1a2e",
+                        "tertiary-fixed-dim": "#71d7cd",
+                        "error-container": "#ffdad6",
+                        "primary": "#006565",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#e6fffb",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9fb",
+                        "secondary-fixed": "#e2e0fc",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-container": "#e2e0fc",
+                        "on-surface": "#191c1e",
+                        "surface-tint": "#006a6a",
+                        "secondary-fixed-dim": "#c6c4df",
+                        "on-primary-container": "#e3fffe",
+                        "outline": "#6e7979",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#008178",
+                        "on-background": "#191c1e",
+                        "secondary": "#5d5c74",
+                        "on-secondary-fixed-variant": "#45455b",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary-fixed-variant": "#00504a",
+                        "tertiary-fixed": "#8ef4e9",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-dim": "#d8dadc",
+                        "surface-bright": "#f8f9fb",
+                        "inverse-primary": "#76d6d5",
+                        "on-primary-fixed": "#002020",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-surface-variant": "#3e4949"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "label-lg": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "label-sm": ["Manrope"],
+                        "headline-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-lg": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen w-full overflow-hidden flex flex-col antialiased">
+<!-- TopAppBar from JSON -->
+<header class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-xl border-b border-outline-variant/10 shadow-sm flex justify-between items-center px-margin-mobile h-16 w-full">
+<button class="text-on-surface-variant hover:bg-primary/5 transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<div class="flex items-center gap-2">
+<img alt="FinBot Brand Logo" class="w-6 h-6 rounded-md object-contain" data-alt="A minimal, professional fintech-themed icon for a chatbot assistant. The icon features clean lines and incorporates a stylized digital payment symbol in a vibrant teal primary color (#008080). It is set against a pure white background with rounded-md corners, conveying a modern, secure, and highly efficient corporate financial service aesthetic typical of premium banking apps." src="data:image/png;base64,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"/>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">FinBot</h1>
+</div>
+<button class="text-on-surface-variant hover:bg-primary/5 transition-colors active:scale-95 duration-150 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- Main Content Canvas (Empty State) -->
+<main class="flex-1 w-full overflow-y-auto pt-[64px] pb-[160px] px-gutter flex flex-col items-center justify-center">
+<!-- Illustration -->
+<div class="mb-lg w-full max-w-[280px] aspect-square relative flex items-center justify-center">
+<img class="w-full h-full object-contain" data-alt="A striking minimal, high-quality vector illustration of a digital wallet acting as the central focal point. Floating gently around the wallet are stylized coin and secure payment icons. The artwork is rendered with clean, precise lines and soft, ambient drop shadows. The color palette relies heavily on the brand's primary teal tones and soft neutrals, set against a pristine white background. The overall mood is highly professional, secure, and modern, perfectly capturing a premium fintech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8Bgmyjs18iiAt0eBvUeMjZFhqiZwGw9-CPJw9IrRd7mXmXuzAq7I2ucBRJ6fcFAae7ZpHa0qTY0kWz6Q_z0OtnaruSPLSSw7Hwqc-OLtSgDgq6kOcktOBHuQnN_a_y1f1XY6sgIh-RMBCTyvudBv2lugPnIBvJPFysqIme5CSNFlxWZIMqWeh2Ul1nRugM2VV7NQbcqKZVQF_b1YwikKXohJYBwFougzErnhhW_5-ZGRcp-QjCUuZN9ijyRVcOfDhKJNa4X3hpFk"/>
+</div>
+<!-- Suggestion Chips (Bento-inspired layout) -->
+<div class="flex flex-col gap-sm w-full max-w-sm">
+<button class="w-full bg-surface-container hover:bg-surface-container-high transition-colors text-primary font-label-lg text-label-lg py-3 px-4 rounded-xl border border-outline-variant/20 flex items-center justify-between group active:scale-[0.98] duration-150">
+<span>How does UPI work?</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[18px]">arrow_forward</span>
+</button>
+<button class="w-full bg-surface-container hover:bg-surface-container-high transition-colors text-primary font-label-lg text-label-lg py-3 px-4 rounded-xl border border-outline-variant/20 flex items-center justify-between group active:scale-[0.98] duration-150">
+<span>Is UPI safe?</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[18px]">arrow_forward</span>
+</button>
+<button class="w-full bg-surface-container hover:bg-surface-container-high transition-colors text-primary font-label-lg text-label-lg py-3 px-4 rounded-xl border border-outline-variant/20 flex items-center justify-between group active:scale-[0.98] duration-150">
+<span>What is a payment gateway?</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[18px]">arrow_forward</span>
+</button>
+</div>
+</main>
+<!-- Input Bar (Apple HIG Translucency + Material Depth) -->
+<div class="fixed bottom-[80px] w-full z-40 bg-surface-container-lowest/70 backdrop-blur-[20px] shadow-[0_-4px_24px_rgba(0,0,0,0.05)] border-t border-outline-variant/10 px-md py-sm">
+<div class="flex items-center gap-sm max-w-2xl mx-auto w-full">
+<button class="p-2 text-primary/80 hover:text-primary transition-colors rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_photo_alternate</span>
+</button>
+<div class="flex-1 relative">
+<input class="w-full bg-surface border border-outline-variant/30 text-on-surface font-body-md text-body-md rounded-full px-4 py-3 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all placeholder:text-outline/70" placeholder="Message FinBot..." type="text"/>
+</div>
+<button class="p-2 bg-primary text-on-primary rounded-full flex items-center justify-center shrink-0 opacity-30 cursor-not-allowed transition-opacity duration-200 shadow-sm" disabled="">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar from JSON -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/70 backdrop-blur-xl border-t border-outline-variant/10 shadow-lg rounded-t-xl flex justify-around items-center h-20 w-full pb-[env(safe-area-inset-bottom,16px)] px-4">
+<!-- Home (Inactive) -->
+<button class="flex flex-col items-center justify-center text-secondary opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-200 w-16">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<!-- FinBot (Active) -->
+<button class="flex flex-col items-center justify-center text-primary font-bold hover:opacity-100 transition-opacity active:scale-90 duration-200 w-16 relative">
+<div class="absolute -top-3 w-12 h-1 bg-primary rounded-full opacity-20"></div>
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="font-label-sm text-label-sm">FinBot</span>
+</button>
+<!-- History (Inactive) -->
+<button class="flex flex-col items-center justify-center text-secondary opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-200 w-16">
+<span class="material-symbols-outlined mb-1">history</span>
+<span class="font-label-sm text-label-sm">History</span>
+</button>
+<!-- Profile (Inactive) -->
+<button class="flex flex-col items-center justify-center text-secondary opacity-70 hover:opacity-100 transition-opacity active:scale-90 duration-200 w-16">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+const input = document.querySelector('input[type="text"]');
+// Since there's a button with 'disabled' on load, let's select it carefully.
+const sendBtn = document.querySelector('button[disabled]');  
+const chatArea = document.querySelector('main');
+
+// The upload icon button has a material icon 'add_photo_alternate'
+const uploadBtn = Array.from(document.querySelectorAll('button')).find(btn => btn.textContent.includes('add_photo_alternate'));
+const fileInput = document.createElement('input');
+fileInput.type = 'file'; fileInput.accept = 'image/*';
+
+let history = [];
+
+function hideEmptyState() {
+  const emptyState = document.querySelector('main > div.mb-lg');
+  const suggestionChips = document.querySelector('main > div.flex.flex-col');
+  if (emptyState) emptyState.style.display = 'none';
+  if (suggestionChips) suggestionChips.style.display = 'none';
+}
+
+function showTyping() {
+  const id = 'typing-' + Date.now();
+  const wrapper = document.createElement('div');
+  wrapper.id = id;
+  wrapper.className = 'flex justify-start mb-2';
+  wrapper.innerHTML = `<div class="bg-surface-container text-on-surface rounded-2xl rounded-bl-sm px-4 py-3 max-w-[80%] text-body-md prose">...</div>`;
+  chatArea.appendChild(wrapper);
+  wrapper.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  return id;
+}
+
+function removeTyping(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+// Empty-send guard
+input.addEventListener('input', () => {
+  const hasContent = input.value.trim().length > 0;
+  sendBtn.disabled = !hasContent;
+  sendBtn.classList.toggle('opacity-30', !hasContent);
+  sendBtn.classList.toggle('cursor-not-allowed', !hasContent);
+});
+
+// Send on button click or Enter
+sendBtn.addEventListener('click', sendMessage);
+input.addEventListener('keydown', e => { 
+  if (e.key === 'Enter' && !sendBtn.disabled) {
+    sendMessage(); 
+  }
+});
+
+async function sendMessage() {
+  const text = input.value.trim();
+  if (!text) return;
+  
+  appendBubble('user', text);
+  history.push({ role: 'user', parts: [{ text }] });
+  
+  input.value = '';
+  sendBtn.disabled = true;
+  sendBtn.classList.add('opacity-30', 'cursor-not-allowed');
+  hideEmptyState();
+
+  const typingId = showTyping();
+  try {
+    const res = await fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text, history: history.slice(0, -1) }) // exclude current message from history since backend handles it or rather we just send the whole history
+    });
+    const data = await res.json();
+    const reply = res.ok ? data.reply : data.detail;
+    removeTyping(typingId);
+    appendBubble('bot', reply);
+    history.push({ role: 'bot', parts: [{ text: reply }] });
+  } catch (err) {
+    removeTyping(typingId);
+    appendBubble('bot', 'Something went wrong. Please retry.');
+  }
+}
+
+function appendBubble(role, markdown) {
+  const html = marked.parse(markdown);
+  const wrapper = document.createElement('div');
+  wrapper.className = role === 'user'
+    ? 'flex justify-end mb-2 w-full'
+    : 'flex justify-start mb-2 w-full';
+  wrapper.innerHTML = role === 'user'
+    ? `<div class="bg-primary text-on-primary rounded-2xl rounded-br-sm px-4 py-3 max-w-[80%] text-body-md">${html}</div>`
+    : `<div class="bg-surface-container text-on-surface rounded-2xl rounded-bl-sm px-4 py-3 max-w-[80%] text-body-md prose">${html}</div>`;
+  chatArea.appendChild(wrapper);
+  wrapper.scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
+// Suggestion chips
+document.querySelectorAll('main button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    input.value = btn.querySelector('span:first-child').textContent;
+    input.dispatchEvent(new Event('input'));
+    sendMessage();
+  });
+});
+
+// Image upload
+uploadBtn.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', async () => {
+  const file = fileInput.files[0];
+  if (!file) return;
+  
+  const textVal = input.value.trim();
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('message', textVal || 'What can you tell me about this image?');
+  
+  input.value = '';
+  sendBtn.disabled = true;
+  sendBtn.classList.add('opacity-30', 'cursor-not-allowed');
+  hideEmptyState();
+  
+  // Show user bubble for the uploaded image/message
+  appendBubble('user', `[Uploaded Image: ${file.name}] ${textVal}`);
+
+  const typingId = showTyping();
+  try {
+    const res = await fetch('/vision', { method: 'POST', body: formData });
+    const data = await res.json();
+    removeTyping(typingId);
+    appendBubble('bot', res.ok ? data.reply : data.detail);
+  } catch (err) {
+    removeTyping(typingId);
+    appendBubble('bot', 'Something went wrong uploading the image. Please retry.');
+  }
+  fileInput.value = '';
+});
+</script>
+</body></html>
